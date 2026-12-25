@@ -26,14 +26,16 @@ $("trip").onsubmit = async (e) => {
 };
 
 $("sample").onclick = async () => {
-  begin({ ...SAMPLE_TRIP }); $("state").textContent = "Sample terminal"; $("level").hidden = true;
+  begin({ ...SAMPLE_TRIP }); $("state").textContent = "Sample terminal"; $("level").hidden = false;
   try {
     for (const [i, [voice, text]] of SAMPLE_CALLS.entries()) {
       if (!trip) return;
       say(`Sample terminal: announcement ${i + 1} of ${SAMPLE_CALLS.length} is playing.`);
       const sound = await api.speak(text, { voice });
       before = "";
-      await Promise.all([playBlob(sound), hear(sound)]);
+      // As on a real phone, nothing can be known until the announcement is over.
+      await playBlob(sound, (v) => { $("level").value = v; }); $("level").value = 0;
+      await hear(sound);
     }
     if (trip) say("The sample is over.");
   } catch (err) { say(explain(err), true); }
