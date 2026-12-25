@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA for One: the announcement that is about you, signed</title>
+<meta name="description" content="Your phone listens to the loudspeaker and signs only the announcement about your trip, in ASL.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%275%27 fill=%27%23ffc400%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><h1>PA for One</h1><p>Your phone listens to the loudspeaker. When the news is about your trip, it signs it to you.</p></header>
+<main>
+<section id="nokey" hidden>
+  <h2 tabindex="-1">This is a hackathon entry, not a public service</h2>
+  <p>PA for One was built for the IRIS 5 Hackathon. This page carries no Sign-Speak key of its own, so it cannot listen or sign anything yet.</p>
+  <ul>
+    <li><strong>Judges:</strong> please open the prototype link in the submission form. It carries a key for judging.</li>
+    <li><strong>Developers:</strong> paste your own publishable Sign-Speak key here. The README shows how to run PA for One yourself.</li>
+  </ul>
+  <form id="keyform">
+    <label for="key">Publishable Sign-Speak key</label>
+    <input id="key" type="password" autocomplete="off" required placeholder="s8k_pk_..." aria-describedby="keyhelp keyerror">
+    <div class="row"><button class="main">Use this key</button></div>
+  </form>
+  <p id="keyerror" class="bad" role="alert"></p>
+  <p id="keyhelp" class="small">The key stays in this tab and is only sent to Sign-Speak. Secret keys (s8k_sk_) are refused, because they do not belong in a browser.</p>
+</section>
+<section id="consent" hidden>
+  <h2 tabindex="-1">Before you start</h2>
+  <p>PA for One uses Sign-Speak to write down sound, read signing and make the signed alerts. Please read this first.</p>
+  <ul>
+    <li>While it listens, the sound around you is sent to Sign-Speak. It may include other people's voices.</li>
+    <li>If you use Ask the desk, the video of you signing is sent too. The app asks Sign-Speak to delete that video after it is read.</li>
+    <li>Your flight or train number, gate, city and name go along as a spelling hint.</li>
+    <li>Sign-Speak's terms let it use what it receives to run and improve its services, including to train its AI.</li>
+    <li>You must be 13 or older. If you are under 18, a parent or guardian must agree for you.</li>
+    <li>PA for One is for everyday travel news. It is not for medical, legal, financial or emergency matters, or for dealing with the police.</li>
+  </ul>
+  <form id="consentform">
+    <label class="check" for="agree"><input id="agree" type="checkbox" required> <span>I have read this. I agree to the Sign-Speak <a href="https://www.sign-speak.com/legal/customer" target="_blank" rel="noopener">End User License Agreement</a> and <a href="https://www.sign-speak.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and to sending this sound and video.</span></label>
+    <button class="main">Agree and continue</button>
+  </form>
+</section><section id="setup" hidden>
+  <form id="trip">
+    <div class="grid">
+      <div><label for="kind">I am taking a</label><select id="kind"><option value="flight">flight</option><option value="train">train</option><option value="bus">bus</option></select></div>
+      <div><label for="number">Number</label><input id="number" required maxlength="8" placeholder="218"></div>
+      <div><label for="place">Gate or track now</label><input id="place" maxlength="6" placeholder="B14"></div>
+      <div><label for="destination">Going to</label><input id="destination" maxlength="40" placeholder="Denver"></div>
+      <div><label for="name">Your name, in case they call it (optional)</label><input id="name" maxlength="40" autocomplete="name"></div>
+    </div>
+    <div class="row"><button class="main">Start listening</button><button type="button" id="sample">Try a sample terminal</button></div>
+  </form>
+  <p class="small">Sound is sent to Sign-Speak to be written down. Quiet moments are not sent. Your trip details go along only as a hint for spelling.</p>
+</section>
+<section id="board" hidden>
+  <div id="mytrip"></div>
+  <div class="live"><span id="dot"></span><p id="state">Listening</p><meter id="level" min="0" max="0.2" aria-label="Sound level"></meter></div>
+  <div class="row"><button id="ask" class="main">Ask the desk</button><button id="stop">Stop</button></div>
+  <details id="quiet"><summary>Heard, but not about you: <b id="othercount">0</b></summary><ul id="others"></ul></details>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<dialog id="alert" aria-labelledby="big">
+  <p id="guess" hidden>This may be for you</p>
+  <h2 id="big"></h2>
+  <video id="avatar" muted playsinline autoplay loop controls hidden></video>
+  <p id="wait">Signing this for you…</p>
+  <p id="plain"></p>
+  <p class="small">What we heard: <q id="raw"></q></p>
+  <button id="ok" class="main">Got it</button>
+</dialog>
+<dialog id="desk" aria-labelledby="desktitle">
+  <h2 id="desktitle">Ask the desk</h2>
+  <video id="cam" muted playsinline aria-label="Your camera" hidden></video>
+  <p id="said"></p>
+  <div class="row"><button id="rec" class="main">Start signing</button><button id="speak" hidden>Say it out loud</button><button id="deskclose">Close</button></div>
+</dialog>
+<footer><p>PA for One can miss an announcement. Keep checking the board, and ask staff for help you are owed.</p><p class="small"><button type="button" id="withdraw" hidden>Withdraw my consent</button></p></footer>
+</body>
+</html>
