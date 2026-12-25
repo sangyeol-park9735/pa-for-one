@@ -61,6 +61,7 @@ Not checked yet: a real terminal, phones, Safari and Firefox, screen readers, an
 ## Limits
 
 - A noisy hall can hide an announcement. Keep checking the board.
+- Ask the desk can misread a question. In one run, "Where is gate B22?" came back as "He went to Gate B22." The words are shown before anything is said out loud, and there is a button to sign again.
 - News arrives some seconds after it is spoken, because the recording has to end first.
 - The page has to stay open with the screen on.
 - The first screen is in written English only. We tried a signed version, but IRIS 5 read it back with a different meaning, so it was left out.
